@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngoboka Samuel | Networking & IT Infrastructure Specialist</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono for technical accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for crisp vector icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        // Configure Tailwind custom theme colors and fonts
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        slateDark: {
+                            950: '#090d16',
+                            900: '#0f172a',
+                            850: '#162033',
+                            800: '#1e293b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle technical grid background pattern */
+        .bg-grid-pattern {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slateDark-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slateDark-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-blue-700 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                        NS
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-slate-900 dark:text-white tracking-tight leading-none">Ngoboka Samuel</span>
+                        <span class="text-[11px] font-mono text-brand-600 dark:text-brand-400 mt-0.5">NET // INFRA // WEB</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+                    <a href="#skills" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills & Stack</a>
+                    <a href="#projects" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
+                    <a href="#contact" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Actions: Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" aria-label="Toggle Dark or Light Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+                    </button>
+
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-brand-600 text-white text-sm font-medium hover:bg-slate-800 dark:hover:bg-brand-500 transition-all shadow-sm">
+                        <span>Hire / Connect</span>
+                    </a>
+
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slateDark-900 px-4 pt-3 pb-5 space-y-2">
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills & Stack</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-brand-600 dark:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800">Contact Me</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden bg-grid-pattern pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-slate-200/70 dark:border-slate-800/70">
+        <!-- Decorative Ambient Glow -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[20rem] bg-brand-500/15 dark:bg-brand-500/10 blur-3xl rounded-full"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <!-- Status Pill -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 border border-brand-200/80 dark:border-brand-700/50 text-brand-700 dark:text-brand-300 text-xs font-mono font-medium mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    Available for Network Engineering, IT Infrastructure & Web Projects
+                </div>
+
+                <!-- Main Name & Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                    Ngoboka Samuel
+                </h1>
+                <p class="mt-4 text-lg sm:text-xl font-semibold text-brand-600 dark:text-brand-400 leading-snug">
+                    Networking &amp; Internet Technology Specialist | IT Infrastructure &amp; Web Solutions
+                </p>
+
+                <!-- Brief Professional Summary -->
+                <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                    Designing resilient enterprise networks, optical fiber and outdoor wireless links, and Windows Server infrastructure—paired with modern web applications, IoT telemetry, and AI-enhanced technical workflows.
+                </p>
+
+                <!-- Call-to-Action Buttons -->
+                <div class="mt-8 flex flex-wrap items-center gap-4">
+                    <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5">
+                        <span>View Projects</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-slateDark-800 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5">
+                        <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                        <span>Contact Me</span>
+                    </a>
+                </div>
+
+                <!-- Quick Technical Highlights Strip -->
+                <div class="mt-12 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Core Focus</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Routing, VLANs &amp; Fiber</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Systems</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Windows Server ADDS</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Connected Tech</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">WNO &amp; IoT Systems</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Digital Build</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Web Dev &amp; AI Tools</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Column: Narrative -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
+                        <span class="w-6 h-0.5 bg-brand-500 rounded-full"></span>
+                        About Me
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        Bridging Physical Connectivity with Smart Software Systems
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        I am a Networking and Internet Technology specialist with hands-on expertise across the full infrastructure stack—from physical layer transmission in <strong>Fiber Optics</strong> and <strong>Outdoor Wireless Networks (WNO)</strong> to enterprise switching, routing, and centralized identity management using <strong>Windows Server Active Directory Domain Services (ADDS)</strong>.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Alongside core network engineering and system administration, I build practical <strong>IoT Systems</strong>, develop responsive <strong>Web Applications</strong>, and apply <strong>AI Career Essentials</strong> workflows to automate documentation, diagnostics, and technical problem-solving. My goal is to deliver reliable, secure, and well-documented infrastructure solutions that scale cleanly.
+                    </p>
+                </div>
+
+                <!-- Right Column: Core Domain Pillars Card -->
+                <div class="lg:col-span-5 bg-white dark:bg-slateDark-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2">
+                        <i data-lucide="layers" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+                        Technical Focus Areas
+                    </h3>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 p-1.5 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
+                                <i data-lucide="network" class="w-4 h-4"></i>
+                            </span>
+                            <div>
+                                <p class="font-semibold text-slate-900 dark:text-white">Computer Networking &amp; Cisco Simulation</p>
+                                <p class="text-slate-500 dark:text-slate-400">Segmented LAN/WAN topologies, inter-VLAN routing, DHCP/DNS, and ACL security policies.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 p-1.5 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
+                                <i data-lucide="radio" class="w-4 h-4"></i>
+                            </span>
+                            <div>
+                                <p class="font-semibold text-slate-900 dark:text-white">Fiber Optics &amp; Outdoor Wireless (WNO)</p>
+                                <p class="text-slate-500 dark:text-slate-400">High-throughput backbone cabling concepts, point-to-point wireless links, and link budget planning.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 p-1.5 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
+                                <i data-lucide="server" class="w-4 h-4"></i>
+                            </span>
+                            <div>
+                                <p class="font-semibold text-slate-900 dark:text-white">Windows Server ADDS &amp; Administration</p>
+                                <p class="text-slate-500 dark:text-slate-400">Domain controllers, Organizational Units, Group Policy Objects (GPO), and user access governance.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 p-1.5 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
+                                <i data-lucide="cpu" class="w-4 h-4"></i>
+                            </span>
+                            <div>
+                                <p class="font-semibold text-slate-900 dark:text-white">IoT Systems, Web Development &amp; AI</p>
+                                <p class="text-slate-500 dark:text-slate-400">Sensor-to-cloud monitoring prototypes, modern web interfaces, and AI-assisted operational workflows.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SKILLS & TECH STACK SECTION ==================== -->
+    <section id="skills" class="py-20 sm:py-24 bg-slate-100/70 dark:bg-slateDark-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-3">
+                    <span class="w-6 h-0.5 bg-brand-500 rounded-full"></span>
+                    Capabilities
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    Skills &amp; Technical Stack
+                </h2>
+                <p class="mt-3 text-slate-600 dark:text-slate-300">
+                    Organized across core network infrastructure, enterprise systems administration, and modern web/AI tooling.
+                </p>
+            </div>
+
+            <!-- 3-Column Categorized Grid -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Category 1: Networking & Infrastructure -->
+                <div class="bg-white dark:bg-slateDark-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-400/60 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-5">
+                        <i data-lucide="router" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Networking &amp; Infrastructure</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                        Designing, simulating, and troubleshooting wired, fiber, and outdoor wireless networks.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Cisco Packet Tracer</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Fiber Optics</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Outdoor Wireless (WNO)</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">TCP/IP &amp; Subnetting</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">VLANs &amp; Inter-VLAN Routing</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Systems & IoT -->
+                <div class="bg-white dark:bg-slateDark-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-400/60 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5">
+                        <i data-lucide="server-cog" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Systems &amp; IoT</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                        Centralized server directory governance, hardware diagnostics, and connected sensor deployments.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Windows Server ADDS</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Group Policy (GPO) &amp; DNS</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">IoT Systems &amp; Telemetry</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">System Troubleshooting</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Web & AI Tools -->
+                <div class="bg-white dark:bg-slateDark-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-400/60 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-5">
+                        <i data-lucide="code-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Web &amp; AI Tools</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                        Building responsive web interfaces, maintaining clean version control, and leveraging AI productivity tools.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">HTML5 / CSS3 / JavaScript</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Tailwind CSS</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Git &amp; GitHub</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">AI Career Essentials Workflows</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
+    <section id="projects" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-3">
+                        <span class="w-6 h-0.5 bg-brand-500 rounded-full"></span>
+                        Engineering Labs &amp; Builds
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        Featured Projects
+                    </h2>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+                    Click <span class="font-semibold text-slate-700 dark:text-slate-200">Technical Details</span> on any card to inspect architecture objectives, implementation steps, and key outcomes.
+                </p>
+            </div>
+
+            <!-- 3 Project Cards Grid -->
+            <div class="grid lg:grid-cols-3 gap-7">
+                
+                <!-- Project 1 -->
+                <article class="flex flex-col justify-between bg-white dark:bg-slateDark-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-500/50 transition-all">
+                    <div>
+                        <!-- Visual Top Header -->
+                        <div class="h-40 bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-md bg-brand-500/20 border border-brand-400/30 text-brand-300 text-[11px] font-mono">
+                                    NET-LAB // 01
+                                </span>
+                                <i data-lucide="network" class="w-6 h-6 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-mono text-slate-300">Cisco Packet Tracer Architecture</p>
+                                <h3 class="text-lg font-bold text-white leading-snug mt-0.5">Enterprise Campus Network Topology</h3>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6">
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Designed and simulated a multi-building enterprise campus network featuring departmental VLAN segmentation, router-on-a-stick inter-VLAN routing, redundant trunk links, and centralized DHCP services.
+                            </p>
+                            <!-- Tags -->
+                            <div class="mt-5 flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cisco Packet Tracer</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">VLANs</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">OSPF / Static Routing</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">ACLs</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="px-6 py-4 bg-slate-50/80 dark:bg-slateDark-850/60 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+                        <button onclick="openProjectModal(0)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-500 transition-colors">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span>Technical Details</span>
+                        </button>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                            <span>GitHub Repo</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="flex flex-col justify-between bg-white dark:bg-slateDark-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-500/50 transition-all">
+                    <div>
+                        <!-- Visual Top Header -->
+                        <div class="h-40 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono">
+                                    SYS-ADDS // 02
+                                </span>
+                                <i data-lucide="shield-check" class="w-6 h-6 text-emerald-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-mono text-slate-300">Enterprise Identity &amp; Policy</p>
+                                <h3 class="text-lg font-bold text-white leading-snug mt-0.5">Windows Server Active Directory Domain Lab</h3>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6">
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Deployed a centralized Windows Server domain environment with Active Directory Domain Services (ADDS), integrated DNS, structured Organizational Units (OUs), and security-hardened Group Policy Objects.
+                            </p>
+                            <!-- Tags -->
+                            <div class="mt-5 flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Windows Server</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">ADDS</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">GPO &amp; DNS</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">RBAC Security</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="px-6 py-4 bg-slate-50/80 dark:bg-slateDark-850/60 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+                        <button onclick="openProjectModal(1)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-500 transition-colors">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span>Technical Details</span>
+                        </button>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                            <span>GitHub Repo</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="flex flex-col justify-between bg-white dark:bg-slateDark-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-500/50 transition-all">
+                    <div>
+                        <!-- Visual Top Header -->
+                        <div class="h-40 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-[11px] font-mono">
+                                    IOT-WEB // 03
+                                </span>
+                                <i data-lucide="activity" class="w-6 h-6 text-indigo-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-mono text-slate-300">Connected Telemetry &amp; Dashboard</p>
+                                <h3 class="text-lg font-bold text-white leading-snug mt-0.5">Smart IoT Environmental Monitoring Prototype</h3>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6">
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Built an IoT telemetry prototype for server room and facility monitoring that collects real-time temperature and humidity metrics over wireless nodes and visualizes threshold alerts on a clean web dashboard.
+                            </p>
+                            <!-- Tags -->
+                            <div class="mt-5 flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">IoT Sensors</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Wireless Telemetry</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML/CSS/JS</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Alert Logic</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="px-6 py-4 bg-slate-50/80 dark:bg-slateDark-850/60 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+                        <button onclick="openProjectModal(2)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-500 transition-colors">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span>Technical Details</span>
+                        </button>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                            <span>GitHub Repo</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-slate-100/70 dark:bg-slateDark-900/50 border-t border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                
+                <!-- Left Info & Social Links -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
+                        <span class="w-6 h-0.5 bg-brand-500 rounded-full"></span>
+                        Get In Touch
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        Let’s Discuss Infrastructure, Connectivity, or Web Solutions
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Whether you are looking for a junior network engineer, IT infrastructure technician, or a collaborator on IoT and web initiatives, feel free to send a direct message.
+                    </p>
+
+                    <!-- Direct Contact & Social Cards -->
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-slateDark-900 border border-slate-200 dark:border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Email Address</p>
+                                    <p id="email-text" class="text-sm font-mono font-medium text-slate-900 dark:text-white">ngoboka.samuel@example.com</p>
+                                </div>
+                            </div>
+                            <button onclick="copyEmail()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                                <span id="copy-label">Copy</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-slateDark-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-colors">
+                                <i data-lucide="github" class="w-5 h-5 text-slate-800 dark:text-white"></i>
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">GitHub</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Code &amp; Labs</p>
+                                </div>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-slateDark-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-colors">
+                                <i data-lucide="linkedin" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">LinkedIn</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Network Profile</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Contact Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white dark:bg-slateDark-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <form id="contact-form" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Full Name</label>
+                                    <input type="text" id="name" name="name" required placeholder="e.g., Jane Uwase" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-850 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+                                    <input type="email" id="email" name="email" required placeholder="you@organization.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-850 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Topic / Inquiry Type</label>
+                                <select id="subject" name="subject" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-850 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
+                                    <option value="Network & IT Infrastructure Role">Network &amp; IT Infrastructure Role</option>
+                                    <option value="Fiber / Wireless / Server Project">Fiber / Wireless / Server Project</option>
+                                    <option value="Web or IoT Development Collaboration">Web or IoT Development Collaboration</option>
+                                    <option value="General Networking">General Inquiry</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="Tell me briefly about your team, project, or opportunity..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-850 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Send Message</span>
+                            </button>
+
+                            <!-- Visual Confirmation Banner (Hidden by default) -->
+                            <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-sm flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold">Message Received!</p>
+                                    <p id="feedback-detail" class="mt-0.5 text-xs opacity-90"></p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white dark:bg-slateDark-950 border-t border-slate-200 dark:border-slate-800 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-mono font-bold text-slate-800 dark:text-slate-200">Ngoboka Samuel</span>
+                <span>•</span>
+                <span>&copy; <span id="year"></span> All rights reserved.</span>
+            </div>
+            <p class="text-xs font-mono">
+                Networking • Fiber &amp; WNO • Windows ADDS • IoT &amp; Web
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== PROJECT TECHNICAL DETAILS MODAL ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slateDark-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <!-- Close Button -->
+            <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-md bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 text-xs font-mono font-semibold mb-3">
+                PROJECT ARCHITECTURE
+            </span>
+            <h3 id="modal-title" class="text-2xl font-bold text-slate-900 dark:text-white pr-8"></h3>
+            <p id="modal-summary" class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+            <div class="mt-6 space-y-4">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slateDark-850 border border-slate-200/80 dark:border-slate-800">
+                    <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Key Technical Implementation</h4>
+                    <ul id="modal-points" class="space-y-2 text-sm text-slate-700 dark:text-slate-200 list-disc pl-5"></ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-brand-50/60 dark:bg-brand-950/30 border border-brand-200/60 dark:border-brand-800/40">
+                    <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300 mb-1">Outcome &amp; Verification</h4>
+                    <p id="modal-outcome" class="text-sm text-slate-700 dark:text-slate-200"></p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+                <button onclick="closeProjectModal()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-sm font-medium hover:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 1. Dark / Light Theme Management (Defaults to sleek Dark mode for tech executive look)
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        // Load saved theme or default to 'dark'
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light') {
+            htmlEl.classList.remove('dark');
+        } else {
+            htmlEl.classList.add('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+        });
+
+        // 2. Mobile Navigation Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Detailed Project Modal Data & Handlers
+        const projectDetails = [
+            {
+                badge: "NET-LAB // CISCO PACKET TRACER",
+                title: "Enterprise Campus Network Topology",
+                summary: "A hierarchical three-layer campus network simulation built to isolate departmental traffic, optimize IP address allocation via VLSM subnetting, and enforce inter-departmental security policies.",
+                points: [
+                    "Configured distinct VLANs for Administration, Engineering, Finance, and Guest Wi-Fi subnets.",
+                    "Implemented 802.1Q trunking, EtherChannel link aggregation, and Rapid PVST+ to prevent switching loops.",
+                    "Configured router-on-a-stick inter-VLAN routing alongside centralized DHCP pools and DNS resolution.",
+                    "Applied Extended Access Control Lists (ACLs) to restrict Guest subnet access to internal server resources."
+                ],
+                outcome: "Achieved 100% end-to-end ping/traceroute convergence across authorized VLANs while blocking unauthorized lateral traffic.",
+                tags: ["Cisco Packet Tracer", "VLANs", "802.1Q", "VLSM", "ACLs"]
+            },
+            {
+                badge: "SYS-INFRA // WINDOWS SERVER ADDS",
+                title: "Windows Server Active Directory & Domain Infrastructure Lab",
+                summary: "An enterprise identity and access management environment simulating centralized user onboarding, workstation policy enforcement, and internal name resolution.",
+                points: [
+                    "Promoted Windows Server to a Primary Domain Controller running Active Directory Domain Services (ADDS) and integrated DNS.",
+                    "Structured Organizational Units (OUs) by department and role to streamline delegated administration.",
+                    "Created and linked Group Policy Objects (GPOs) enforcing password complexity, mapped network drives, and desktop security baselines.",
+                    "Joined Windows client workstations to the domain and verified authentication and policy inheritance."
+                ],
+                outcome: "Delivered a repeatable enterprise directory blueprint capable of scaling user provisioning and enforcing uniform endpoint security.",
+                tags: ["Windows Server", "ADDS", "Group Policy", "DNS", "RBAC"]
+            },
+            {
+                badge: "IOT-WEB // CONNECTED TELEMETRY",
+                title: "Smart IoT Environmental Monitoring Prototype",
+                summary: "A lightweight monitoring solution designed for network closets and server rooms to detect temperature or humidity anomalies before hardware thermal throttling occurs.",
+                points: [
+                    "Integrated environmental sensor nodes transmitting periodic JSON telemetry packets over local wireless connectivity.",
+                    "Built a responsive web dashboard displaying real-time readings, historical trend indicators, and threshold status badges.",
+                    "Implemented automated visual alert states when temperature or humidity exceeds safe server-room operating ranges."
+                ],
+                outcome: "Demonstrated end-to-end integration from physical edge sensors to an intuitive browser-based operations interface.",
+                tags: ["IoT Sensors", "Wireless Telemetry", "JavaScript", "Tailwind CSS"]
+            }
+        ];
+
+        const modalEl = document.getElementById('project-modal');
+
+        function openProjectModal(index) {
+            const project = projectDetails[index];
+            if (!project) return;
+
+            document.getElementById('modal-badge').textContent = project.badge;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-summary').textContent = project.summary;
+            document.getElementById('modal-outcome').textContent = project.outcome;
+
+            const pointsList = document.getElementById('modal-points');
+            pointsList.innerHTML = project.points.map(pt => `<li>${pt}</li>`).join('');
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = project.tags.map(tag => 
+                `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${tag}</span>`
+            ).join('');
+
+            modalEl.classList.remove('hidden');
+            modalEl.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modalEl.classList.add('hidden');
+            modalEl.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking backdrop or pressing Escape
+        modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) closeProjectModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // 4. Copy Email Helper (uses fallback execCommand for full iframe compatibility)
+        function copyEmail() {
+            const emailText = document.getElementById('email-text').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const copyLabel = document.getElementById('copy-label');
+            copyLabel.textContent = 'Copied!';
+            setTimeout(() => {
+                copyLabel.textContent = 'Copy';
+            }, 2000);
+        }
+
+        // 5. Interactive Contact Form Submission Feedback
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+        const feedbackDetail = document.getElementById('feedback-detail');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const senderName = document.getElementById('name').value.trim();
+            const senderTopic = document.getElementById('subject').value;
+
+            feedbackDetail.textContent = `Thank you, ${senderName}. Your inquiry regarding "${senderTopic}" has been logged. Samuel will respond shortly.`;
+            formFeedback.classList.remove('hidden');
+            contactForm.reset();
+
+            // Re-render icons inside dynamically shown banner if needed
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
